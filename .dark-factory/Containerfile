@@ -1,0 +1,26 @@
+# syntax=docker/dockerfile:1
+
+# Dark Factory sandbox image of this repository, built by Dark Factory ("Build from repository").
+# backend/ and agent/: Python (requires-python >=3.12, Debian trixie ships 3.13) with uv.
+# frontend/: Node 24 and npm. Playwright browsers and the Postgres/Authentik dev containers are
+# not included: E2E tests (`make test-frontend`) and `make dev` do not run in the sandbox.
+# Runs are amd64-only, like the other project images.
+FROM node:24-trixie-slim@sha256:83079001d4ca6bf276035aa1c7b819b9542fc87a858a4fdc52ccc014bbf92143 AS node
+FROM ghcr.io/astral-sh/uv:0.9.25@sha256:13e233d08517abdafac4ead26c16d881cd77504a2c40c38c905cf3a0d70131a6 AS uv
+
+FROM ghcr.io/prskr/dark-factory/claude-project@sha256:a30a807e4786a4cc12ded532879d9de9d0ba07d87381588cae011a71786da646
+
+USER root
+
+COPY --from=node /usr/local /usr/local
+COPY --from=uv /uv /uvx /usr/local/bin/
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends make python3 \
+    && rm -rf /var/lib/apt/lists/*
+
+# Use Debian's Python; the sandbox has no route to the Python download host.
+ENV UV_PYTHON_DOWNLOADS=never
+
+USER 1000:1000
+WORKDIR /workspace
