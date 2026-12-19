@@ -5,7 +5,7 @@
 # frontend/: Node 24 and npm. Playwright browsers and the Postgres/Authentik dev containers are
 # not included: E2E tests (`make test-frontend`) and `make dev` do not run in the sandbox.
 # Runs are amd64-only, like the other project images.
-FROM node:24-trixie-slim@sha256:83079001d4ca6bf276035aa1c7b819b9542fc87a858a4fdc52ccc014bbf92143 AS node
+FROM node:26-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS node
 FROM ghcr.io/astral-sh/uv:0.9.25@sha256:13e233d08517abdafac4ead26c16d881cd77504a2c40c38c905cf3a0d70131a6 AS uv
 
 FROM ghcr.io/prskr/dark-factory/claude-project@sha256:a30a807e4786a4cc12ded532879d9de9d0ba07d87381588cae011a71786da646
