@@ -1,5 +1,20 @@
 # Changelog
 
+## frontend v0.1.8 — 2026-12-23
+
+- chore(deps): apply open Renovate updates (i18next 27, react-i18next 18, node 26)
+
+## backend v0.1.7 — 2026-12-23
+
+- chore(deps): apply open Renovate updates (starlette, cryptography, urllib3, requests and other security bumps)
+- chore(deps): update dependency opentelemetry-api to v1.45.2 [security]
+- chore(deps): update dependency python-dotenv to v1.2.2 [security]
+
+## agent v0.1.4 — 2026-12-23
+
+- chore(deps): apply open Renovate updates (starlette, soupsieve, idna, certifi and other security bumps)
+- chore(deps): update dependency python-dotenv to v1.2.2 [security]
+
 ## frontend v0.1.7 — 2026-10-25
 
 - feat: improve planner route form and use browser time format
