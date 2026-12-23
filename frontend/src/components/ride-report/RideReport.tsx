@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next'
 import { useRef, useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MapPin, Gauge, Route, Clock, Timer, Calendar, Share2, Bookmark, BookmarkCheck, PenLine, Plus, Save, Check, Loader2 } from 'lucide-react'
@@ -13,7 +14,7 @@ import { StickyActionBar } from './StickyActionBar'
 import { DayTimeline } from './DayTimeline'
 import { formatTime } from '../../lib/timeFormat'
 
-function formatDuration(minutes: number, t: (key: string, opts?: Record<string, unknown>) => string): string {
+function formatDuration(minutes: number, t: TFunction): string {
   const h = Math.floor(minutes / 60)
   const m = minutes % 60
   if (m === 0) return t('report.rideWindow.hours', { h })

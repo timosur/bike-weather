@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next'
 import { MapPin, Clock, Timer, Gauge } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import type { DayForecast, ConditionRating } from './types'
@@ -22,7 +23,7 @@ interface DayTimelineProps {
   days: DayForecast[]
 }
 
-function formatDuration(minutes: number, t: (key: string, opts?: Record<string, unknown>) => string): string {
+function formatDuration(minutes: number, t: TFunction): string {
   const h = Math.floor(minutes / 60)
   const m = minutes % 60
   if (m === 0) return t('report.rideWindow.hours', { h })
